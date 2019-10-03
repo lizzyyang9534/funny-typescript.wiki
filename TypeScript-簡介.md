@@ -71,6 +71,8 @@ cmd> npm install -g typescript
 # 基本語法
 
 ```js
+const anyThing: type = something;
+
 class AAA {
     propertyName: type = defaultValue;
 
@@ -79,6 +81,7 @@ class AAA {
     }
 
     funcName(param: type):void {
+        let text: string = "";
         //should not return
     }
 }
@@ -88,3 +91,53 @@ function aaa(a: string, b?: boolean):returnType {
 }
 
 ```
+# 進階語法
+
+### 定義介面
+
+```ts
+interface ISomething {
+    property: type;
+    func: () => returnType;
+}
+
+class Class1 implements ISomething {
+    property: type;
+    func(): returnType {
+
+    }
+}
+```
+> 如果你使用VSCode，當你的空Class實作介面後，對著紅色底線按燈泡(或 ```Ctrl + .``` )，他會自動幫你xu,4出該實作的屬性及函式
+
+### 轉換Type
+```ts
+class Class1 {
+    name: string;
+}
+
+class Class2 {
+    name: string;
+    sequence: number;
+}
+
+function funcName(param: Class1): Class2 {
+    return <Class2>{
+        name: param.name,
+        sequence: 1
+    };
+}
+
+// OR
+
+function funcName(param: Class1): Class2 {
+    return param as Class2;
+}
+
+// OR
+
+function funcName(params: Class1): Class2 {
+    return <Class2>params;
+}
+```
+> 注意!! 這個Type的轉換跟C#的轉型不同，請參考 [官方文件](http://www.typescriptlang.org/docs/handbook/basic-types.html#type-assertions)
