@@ -93,6 +93,31 @@ function aaa(a: string, b?: boolean):returnType {
 ```
 # 進階語法
 
+### public / private / protected
+
+如同C#，TypeScript在class中也可以使用public/private/protected三個修飾符來定義存取範圍層級
+
+```ts
+class Class1 {
+    public property: type;
+
+    protected func1(): void {
+
+    }
+
+    private func2(): void {
+
+    }
+}
+
+class Class2 extends Class1 {
+    func3(): void {
+        this.func2();
+    }
+}
+```
+> 如果未指定存取範圍層級，預設就是public
+
 ### 定義介面
 
 ```ts
