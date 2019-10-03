@@ -1,0 +1,90 @@
+# Install TypeScript
+
+```
+cmd> npm install -g typescript
+```
+
+# TSC
+
+* 就是TypeScript Compiler
+* 它會將.ts, .tsx 轉譯成browser能執行的 .js
+* ``` cmd> tsc -v ``` 指令可以看TypeScript version
+
+  > 如果印出來的版本是1.X的話，請去環境變數把Typescript的路徑複製到檔案總管，看你本機有什麼版本，請改成至少2.X以上，然後重開cmd再試一次
+* ``` cmd> tsc --init``` 指令會產生tsconfig.json
+* ``` cmd> tsc ``` 指令會build ts file
+
+  > ``` cmd> tsc filename``` 可以build指定的ts file
+* 如果使用VSCode的話，用 ```Ctrl + Shift + B``` 就可以build ts
+
+  > 如果你前面有碰到環境變數那個雷的話，記得重開Terminal
+
+# tsconfig.json
+
+* tsc會根據tsconfig.json build ts
+* VSCode也會吃這份檔案，所以在開發時期就會以紅色底線標示TS Error
+* vue cli create出來的TS Vue project會直接產生一份tsconfig.json
+
+  > 我個人通常都會再加以下三個設定，避免TS太嚴謹非常惱人
+  > ```json
+  > "noImplicitAny": false,
+  > "strictNullChecks": false,
+  > "strictPropertyInitialization": false,
+  > ```
+* 如果在tsconfig.json中加上
+  ```json
+  "sourceMap": true,
+  ```
+
+  build ts的時候，除了產生對應的.js檔外，會出現對應名稱的.js.map檔
+  所以就會變成像這樣:
+
+  > Person.ts
+  >
+  > Person.js
+  > 
+  > Person.js.map
+
+  .map檔的用意就在於讓browser可以透過它來mapping js跟ts對應的行數
+
+  所以就可以在browser debug ts檔了!
+
+  > 注意！如果你不想讓user看到你原本TS的code的話，請不要deploy那些.map檔
+
+# 如何讓Visual Studio build TS
+
+其實只要在你的TS folder下一樣加上tsconfig.json即可
+```json
+{
+    "compilerOptions": {
+        // Your config
+    },
+    "compileOnSave": true
+}
+```
+值得注意的是 ```compileOnSave``` 這個設定
+
+當你設定好tsconfig.json之後，重開Visual Studio
+
+在你編輯完TS檔然後存檔時，它會自動幫你build TS (在最下面的狀態列可以看到)
+
+# 基本語法
+
+```js
+class AAA {
+    propertyName: type = defaultValue;
+
+    funcName(param: type):returnType {
+        return something;
+    }
+
+    funcName(param: type):void {
+        //should not return
+    }
+}
+
+function aaa(a: string, b?: boolean):returnType {
+    return something;
+}
+
+```
