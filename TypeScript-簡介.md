@@ -70,7 +70,7 @@ cmd> npm install -g typescript
 
 # 基本語法
 
-```js
+```ts
 const anyThing: type = something;
 
 class AAA {
