@@ -86,11 +86,13 @@ class AAA {
     }
 }
 
-function aaa(a: string, b?: boolean):returnType {
+function aaa(a: string, b?: boolean, c?: number):returnType {
     return something;
 }
 
 ```
+> parameter名字後面加一個 **?** 是代表可以不需要傳遞這個參數的意思，但是只能放在最後
+
 # 進階語法
 
 ### public / private / protected
