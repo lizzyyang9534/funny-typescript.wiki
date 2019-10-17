@@ -135,7 +135,7 @@ class Class1 implements ISomething {
     }
 }
 ```
-> 如果你使用VSCode，當你的空Class實作介面後，對著紅色底線按燈泡(或 ```Ctrl + .``` )，他會自動幫你xu,4出該實作的屬性及函式
+> 如果你使用VSCode，當你的空Class實作介面後，對著紅色底線按燈泡(或 ```Ctrl + .``` )，他會自動幫你列出該實作的屬性及函式
 
 ### 轉換Type
 ```ts
